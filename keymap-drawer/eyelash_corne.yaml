@@ -253,8 +253,8 @@ layers:
   - RGB SAI
   - RGB BRI
   - {t: '$$mdi:apple-keyboard-shift$$', h: '$$mdi:gesture-tap-hold$$'}
-  - $$mdi:skip-previous$$
-  - $$mdi:skip-next$$
+  - RW
+  - FF
   - PG UP
   - $$mdi:volume-high$$
   - $$mdi:brightness-5$$
