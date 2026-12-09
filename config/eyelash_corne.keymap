@@ -21,10 +21,11 @@
 
 #define MAIN    0
 #define COLEMAK 1
-#define NUM     2
-#define UTIL    3
-#define CONFIG  4
-#define KONBINI 5
+#define VSCROLL 2
+#define NUM     3
+#define UTIL    4
+#define CONFIG  5
+#define KONBINI 6
 
 &mmv_input_listener { input-processors = <&zip_xy_scaler 2 1>; };
 
@@ -55,6 +56,9 @@
 };
 
 &soft_off { hold-time-ms = <2000>; };
+
+// "balanced" = QMK/Vial PERMISSIVE_HOLD, which the W-Corne config uses
+&mt { flavor = "balanced"; };
 
 / {
     zip_hscroll_scaler: zip_hscroll_scaler {
@@ -146,7 +150,7 @@
         };
 
         gotolayer4 {
-            bindings = <&tog 5>;
+            bindings = <&tog KONBINI>;
             key-positions = <42 43>;
         };
     };
@@ -181,9 +185,9 @@
             display-name = "main";
             bindings = <
 &kp TAB         &kp Q  &kp W  &kp E            &kp R            &kp T                                     &msc SCRL_UP                     &kp Y          &kp U           &kp I        &kp O    &kp P        &kp MINUS
-&lt 5 ESC       &kp A  &kp S  &kp D            &kp F            &kp G                     &msc SCRL_LEFT  &kp K_APP       &msc SCRL_RIGHT  &kp H          &kp J           &kp K        &kp L    &kp SEMI     &kp SQT
-&kp LEFT_SHIFT  &kp Z  &kp X  &kp C            &kp V            &mt LEFT_ALT B  &tog 5                    &msc SCRL_DOWN                   &kp N          &kp M           &kp COMMA    &kp DOT  &lt 5 SLASH  &kp BSLH
-                              &lt 3 BACKSPACE  &mt LCTRL ENTER  &kp SPACE                                                                  &kp BACKSPACE  &mt LALT ENTER  &lt 2 SPACE
+&lt KONBINI ESC       &kp A  &kp S  &kp D            &kp F            &kp G                     &msc SCRL_LEFT  &kp K_APP       &msc SCRL_RIGHT  &kp H          &kp J           &kp K        &kp L    &kp SEMI     &kp SQT
+&kp LEFT_SHIFT  &kp Z  &kp X  &kp C            &kp V            &mt LEFT_ALT B  &tog VSCROLL              &msc SCRL_DOWN                   &mt LCTRL N        &kp M           &kp COMMA    &kp DOT  &lt KONBINI SLASH  &kp BSLH
+                              &lt UTIL BACKSPACE  &mt LCTRL ENTER  &kp SPACE                                                                  &kp BACKSPACE  &mt LALT ENTER  &lt NUM SPACE
             >;
 
             sensor-bindings = <&LRscroller>;
@@ -199,9 +203,28 @@
             bindings = <
 &trans  &kp Q  &kp W  &kp F   &kp P   &kp G                             &trans          &kp J   &kp L   &kp U      &kp Y    &kp SEMI    &trans
 &trans  &kp A  &kp R  &kp S   &kp T   &kp D                     &trans  &trans  &trans  &kp H   &kp N   &kp E      &kp I    &kp O       &kp SQT
-&trans  &kp Z  &kp X  &kp C   &kp V   &mt LEFT_ALT B  &trans            &trans          &kp K   &kp M   &kp COMMA  &kp DOT  &lt 5 FSLH  &trans
+&trans  &kp Z  &kp X  &kp C   &kp V   &mt LEFT_ALT B  &trans            &trans          &mt LCTRL K   &kp M   &kp COMMA  &kp DOT  &lt KONBINI FSLH  &trans
                       &trans  &trans  &trans                                            &trans  &trans  &trans
             >;
+        };
+
+        // Vertical-scroll mode for the main encoder. Click the encoder (main
+        // layer, &tog VSCROLL) to switch the knob from horizontal to vertical
+        // scroll; click again to switch back. Every key is transparent, so the
+        // click itself falls through to main's &tog VSCROLL and turns it off.
+        // It sits below number/utility/config/konbini so their own encoder
+        // bindings (volume, RGB, scroll) still win while those are held.
+
+        vscroll {
+            display-name = "vscroll";
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans                            &trans                    &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans            &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans                    &trans                    &trans  &trans  &trans  &trans  &trans  &trans
+                        &trans  &trans  &trans                                                      &trans  &trans  &trans
+            >;
+
+            sensor-bindings = <&scroller_vert>;
         };
 
         Rhold {
@@ -220,8 +243,8 @@
             display-name = "utility";
             bindings = <
 &kp TAB    &sk LALT        &sk LGUI      &kp HOME         &kp END   &kp PG_UP                             &mmv MOVE_UP                     &mkp MB4   &mkp MB5               &kp KP_NUMBER_7  &kp KP_N8         &kp KP_N9  &mt KP_ASTERISK KP_PLUS
-&sk LCTRL  &msc SCRL_LEFT  &kp DEL       &msc SCRL_RIGHT  &kp UP    &kp PG_DN             &mmv MOVE_LEFT  &tog 1          &mmv MOVE_RIGHT  &mkp MB1   &mkp MB2               &kp KP_N4        &kp KP_N5         &kp KP_N6  &mt KP_DIVIDE KP_MINUS
-&trans     &msc SCRL_DOWN  &msc SCRL_UP  &kp LEFT         &kp DOWN  &kp RIGHT  &lockPC                    &mmv MOVE_DOWN                   &mkp MB3   &mt LSHIFT KP_NUMLOCK  &mt KP_N0 KP_N1  &mt KP_DOT KP_N2  &kp KP_N3  &mt KP_ENTER KP_EQUAL
+&sk LCTRL  &msc SCRL_LEFT  &kp DEL       &msc SCRL_RIGHT  &kp UP    &kp PG_DN             &mmv MOVE_LEFT  &tog COLEMAK          &mmv MOVE_RIGHT  &mkp MB1   &mkp MB2               &kp KP_N4        &kp KP_N5         &kp KP_N6  &mt KP_DIVIDE KP_MINUS
+&sk LSHIFT &msc SCRL_DOWN  &msc SCRL_UP  &kp LEFT         &kp DOWN  &kp RIGHT  &lockPC                    &mmv MOVE_DOWN                   &mkp MB3   &mt LSHIFT KP_NUMLOCK  &mt KP_N0 KP_N1  &mt KP_DOT KP_N2  &kp KP_N3  &mt KP_ENTER KP_EQUAL
                                          &trans           &copy     &paste                                                                 &kp LCTRL  &mt LEFT_ALT ENTER     &trans
             >;
 
@@ -233,8 +256,8 @@
             bindings = <
 &studio_unlock  &rgb_ug RGB_OFF  &rgb_ug RGB_ON     &rgb_ug RGB_HUI  &rgb_ug RGB_SAI  &rgb_ug RGB_BRI                           &sk LSHIFT                &kp C_PREV     &kp C_NEXT      &kp PG_UP      &kp C_VOL_UP  &kp C_BRI_UP    &kp C_MUTE
 &bootloader     &bt BT_CLR_ALL   &out OUT_TOG       &rgb_ug RGB_HUD  &rgb_ug RGB_SAD  &rgb_ug RGB_BRD                &sk LCTRL  &kp ENTER   &sk LEFT_ALT  &kp C_STOP     &mkp LCLK       &kp PG_DN      &kp C_VOL_DN  &kp C_BRI_DN    &kp CLCK
-&kp LSHFT       &sys_reset       &ext_power EP_TOG  &key_repeat      &rgb_ug RGB_EFF  &rgb_ug RGB_EFR  &kp C_MUTE               &sk LCMD                  &kp C_RW       &kp C_FF        &kp C_SHUFFLE  &kp C_PP      &kp SCROLLLOCK  &kp PAUSE_BREAK
-                                                    &none            &kp LCTRL        &kp SPACE                                                           &kp BACKSPACE  &mt LALT ENTER  &none
+&kp LSHFT       &sys_reset       &ext_power EP_TOG  &key_repeat      &rgb_ug RGB_EFF  &rgb_ug RGB_EFR  &kp C_MUTE               &sk LCMD                  &kp C_RW       &kp C_FF        &mkp MCLK  &kp C_PP      &kp SCROLLLOCK  &kp PAUSE_BREAK
+                                                    &none            &kp LG(L)        &kp LG(D)                                                           &kp BACKSPACE  &mt LALT ENTER  &none
             >;
 
             sensor-bindings = <&scroller_vert>;
@@ -244,8 +267,8 @@
             display-name = "konbini";
             bindings = <
 &trans  &kp SLASH  &kp MINUS  &kp PLUS      &kp ASTERISK  &kp EQUAL                    &trans          &trans     &kp DEL   &trans        &trans     &trans  &trans
-&trans  &kp N1     &kp N2     &kp N3        &kp N4        &kp N5               &trans  &tog 1  &trans  &kp PG_UP  &kp HOME  &kp UP_ARROW  &kp END    &trans  &trans
-&trans  &kp N6     &kp N7     &mt COMMA N8  &mt DOT N9    &kp N0     &tog 5            &trans          &kp PG_DN  &kp LEFT  &kp DOWN      &kp RIGHT  &trans  &trans
+&trans  &kp N1     &kp N2     &kp N3        &kp N4        &kp N5               &trans  &tog COLEMAK  &trans  &kp PG_UP  &kp HOME  &kp UP_ARROW  &kp END    &trans  &trans
+&trans  &kp N6     &kp N7     &mt COMMA N8  &mt DOT N9    &kp N0     &tog KONBINI            &trans          &kp PG_DN  &kp LEFT  &kp DOWN      &kp RIGHT  &trans  &trans
                               &trans        &trans        &trans                                       &trans     &trans    &trans
             >;
 
@@ -257,8 +280,8 @@
         compatible = "zmk,conditional-layers";
 
         config {
-            if-layers = <2 3>;
-            then-layer = <4>;
+            if-layers = <NUM UTIL>;
+            then-layer = <CONFIG>;
         };
     };
 };
