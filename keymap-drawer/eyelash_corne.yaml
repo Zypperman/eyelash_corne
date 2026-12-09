@@ -282,8 +282,8 @@ layers:
   - RGB EFR
   - $$mdi:volume-off$$
   - {t: '$$mdi:apple-keyboard-command$$', h: '$$mdi:gesture-tap-hold$$'}
-  - RW
-  - FF
+  - $$mdi:skip-previous$$
+  - $$mdi:skip-next$$
   - $$mdi:mouse-scroll-wheel$$
   - $$mdi:play-pause$$
   - SCROLLLOCK
