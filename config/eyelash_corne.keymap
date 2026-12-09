@@ -254,7 +254,7 @@
         LRhold {
             display-name = "config";
             bindings = <
-&studio_unlock  &rgb_ug RGB_OFF  &rgb_ug RGB_ON     &rgb_ug RGB_HUI  &rgb_ug RGB_SAI  &rgb_ug RGB_BRI                           &sk LSHIFT                &kp C_PREV     &kp C_NEXT      &kp PG_UP      &kp C_VOL_UP  &kp C_BRI_UP    &kp C_MUTE
+&studio_unlock  &rgb_ug RGB_OFF  &rgb_ug RGB_ON     &rgb_ug RGB_HUI  &rgb_ug RGB_SAI  &rgb_ug RGB_BRI                           &sk LSHIFT                &kp C_RW       &kp C_FF        &kp PG_UP      &kp C_VOL_UP  &kp C_BRI_UP    &kp C_MUTE
 &bootloader     &bt BT_CLR_ALL   &out OUT_TOG       &rgb_ug RGB_HUD  &rgb_ug RGB_SAD  &rgb_ug RGB_BRD                &sk LCTRL  &kp ENTER   &sk LEFT_ALT  &kp C_STOP     &mkp LCLK       &kp PG_DN      &kp C_VOL_DN  &kp C_BRI_DN    &kp CLCK
 &kp LSHFT       &sys_reset       &ext_power EP_TOG  &key_repeat      &rgb_ug RGB_EFF  &rgb_ug RGB_EFR  &kp C_MUTE               &sk LCMD                  &kp C_RW       &kp C_FF        &mkp MCLK  &kp C_PP      &kp SCROLLLOCK  &kp PAUSE_BREAK
                                                     &none            &kp LG(L)        &kp LG(D)                                                           &kp BACKSPACE  &mt LALT ENTER  &none
