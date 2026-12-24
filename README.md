@@ -71,7 +71,7 @@ The left half builds with ZMK Studio enabled while maintaining OLED functionalit
 
 1. **Enter bootloader mode**:
    - Double-tap the reset button on each half, OR
-   - Press the `&bootloader` key (config layer, Layer 4, left side)
+   - Press the `&bootloader` key (config layer, Layer 3, left side)
 
 2. **Flash the firmware**:
    - Keyboard appears as a USB drive
@@ -97,7 +97,7 @@ This is **expected behavior**. ZMK Studio should automatically connect to ttyACM
 1. **Connect left half via USB**
 2. **Visit [zmk.studio](https://zmk.studio/)** in Chrome/Edge
 3. **Click "Connect"** - it should detect ttyACM1
-4. **Unlock the keymap**: Press `&studio_unlock` key (config layer, Layer 4, top-left)
+4. **Unlock the keymap**: Press `&studio_unlock` key (config layer, Layer 3, top-left)
 5. **Edit your keymap** in real-time!
 
 **Note**: The right half does NOT have Studio support to save resources.
@@ -258,10 +258,10 @@ picks.
 
 ### Encoder Functions
 
-- **Main**: horizontal scroll. **Click the encoder** to switch to vertical scroll (the `vscroll` layer, Layer 1, underglow turns blue); click again to go back.
-- **Number (Layer 2)**: volume up/down
-- **Utility (Layer 3)**: RGB brightness
-- **Config (Layer 4) / konbini (Layer 5)**: vertical scroll
+- **Main**: horizontal scroll. **Click the encoder** to toggle the konbini layer (Layer 4), where the encoder scrolls vertically; click again to go back.
+- **Number (Layer 1)**: volume up/down
+- **Utility (Layer 2)**: RGB brightness
+- **Config (Layer 3) / konbini (Layer 4)**: vertical scroll
 
 ## Troubleshooting
 
