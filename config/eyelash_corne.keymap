@@ -239,7 +239,7 @@
             display-name = "config";
             bindings = <
 &studio_unlock  &rgb_ug RGB_OFF  &rgb_ug RGB_ON     &rgb_ug RGB_HUI  &rgb_ug RGB_SAI  &kp C_AL_CALC                             &sk LSHIFT                &kp C_RW       &kp C_FF        &kp PG_UP      &kp C_VOL_UP  &kp C_BRI_UP    &kp C_MUTE
-&bootloader     &bt BT_CLR_ALL   &out OUT_TOG       &rgb_ug RGB_HUD  &rgb_ug RGB_SAD  &kp FIND                       &sk LCTRL  &kp ENTER   &sk LEFT_ALT  &mkp LCLK      &kp C_STOP      &kp PG_DN      &kp C_VOL_DN  &kp C_BRI_DN    &kp CLCK
+&bootloader     &bt BT_CLR_ALL   &out OUT_TOG       &rgb_ug RGB_HUD  &rgb_ug RGB_SAD  &kp K_FIND                     &sk LCTRL  &kp ENTER   &sk LEFT_ALT  &mkp LCLK      &kp C_STOP      &kp PG_DN      &kp C_VOL_DN  &kp C_BRI_DN    &kp CLCK
 &kp LSHFT       &msc SCRL_LEFT   &kp K_APP          &msc SCRL_RIGHT  &kp C_AC_BOOKMARKS  &kp C_AC_SEARCH  &kp C_MUTE               &sk LCMD                  &kp C_PREV     &kp C_NEXT      &mkp MCLK  &kp C_PP      &kp SCROLLLOCK  &kp PAUSE_BREAK
                                                     &none            &kp LG(L)        &kp LG(D)                                                           &kp BACKSPACE  &mt LALT ENTER  &none
             >;
