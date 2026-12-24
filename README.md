@@ -262,6 +262,7 @@ picks.
 - **Number (Layer 1)**: volume up/down
 - **Utility (Layer 2)**: RGB brightness
 - **Config (Layer 3) / konbini (Layer 4)**: vertical scroll
+- **Mouse (Layer 5)**: falls through to main (horizontal scroll). Turn it on from utility by tapping the middle left thumb; tap it again to turn it off.
 
 ## Troubleshooting
 
