@@ -20,12 +20,11 @@
 // node below (and as the layer numbers in config/layer_rgb.dtsi).
 
 #define MAIN    0
-#define COLEMAK 1
-#define VSCROLL 2
-#define NUM     3
-#define UTIL    4
-#define CONFIG  5
-#define KONBINI 6
+#define VSCROLL 1
+#define NUM     2
+#define UTIL    3
+#define CONFIG  4
+#define KONBINI 5
 
 &mmv_input_listener { input-processors = <&zip_xy_scaler 2 1>; };
 
@@ -185,27 +184,12 @@
             display-name = "main";
             bindings = <
 &kp TAB         &kp Q  &kp W  &kp E            &kp R            &kp T                                     &msc SCRL_UP                     &kp Y          &kp U           &kp I        &kp O    &kp P        &kp MINUS
-&lt KONBINI ESC       &kp A  &kp S  &kp D            &kp F            &kp G                     &msc SCRL_LEFT  &kp K_APP       &msc SCRL_RIGHT  &kp H          &kp J           &kp K        &kp L    &kp SEMI     &kp SQT
-&kp LEFT_SHIFT  &kp Z  &kp X  &kp C            &kp V            &mt LEFT_ALT B  &tog VSCROLL              &msc SCRL_DOWN                   &mt LCTRL N        &kp M           &kp COMMA    &kp DOT  &lt KONBINI SLASH  &kp BSLH
+&mt LALT ESC         &kp A  &kp S  &kp D            &kp F            &kp G                     &msc SCRL_LEFT  &kp K_APP       &msc SCRL_RIGHT  &kp H          &kp J           &kp K        &kp L    &kp SEMI     &kp SQT
+&kp LEFT_SHIFT  &kp Z  &kp X  &kp C            &kp V            &kp B           &tog VSCROLL              &msc SCRL_DOWN                   &kp N              &kp M           &kp COMMA    &kp DOT  &kp SLASH          &mt LCTRL BSLH
                               &lt UTIL BACKSPACE  &mt LCTRL ENTER  &kp SPACE                                                                  &kp BACKSPACE  &mt LALT ENTER  &lt NUM SPACE
             >;
 
             sensor-bindings = <&LRscroller>;
-        };
-
-        // Colemak, overlaid on the QWERTY main layer. Toggle it on/off with
-        // the 5-way press on the utility layer. It sits right above main so
-        // the number/utility/config layers still win over it; only the letter
-        // and punctuation keys are set, everything else falls through to main.
-
-        colemak {
-            display-name = "colemak";
-            bindings = <
-&trans  &kp Q  &kp W  &kp F   &kp P   &kp G                             &trans          &kp J   &kp L   &kp U      &kp Y    &kp SEMI    &trans
-&trans  &kp A  &kp R  &kp S   &kp T   &kp D                     &trans  &trans  &trans  &kp H   &kp N   &kp E      &kp I    &kp O       &kp SQT
-&trans  &kp Z  &kp X  &kp C   &kp V   &mt LEFT_ALT B  &trans            &trans          &mt LCTRL K   &kp M   &kp COMMA  &kp DOT  &lt KONBINI FSLH  &trans
-                      &trans  &trans  &trans                                            &trans  &trans  &trans
-            >;
         };
 
         // Vertical-scroll mode for the main encoder. Click the encoder (main
@@ -231,7 +215,7 @@
             display-name = "number";
             bindings = <
 &kp F1          &kp F2             &kp F3            &kp F4             &kp F5           &kp F6                                  &kp UP                  &kp F7         &kp F8              &kp F9   &kp F10      &kp F11     &kp EQUAL
-&gresc          &mt LALT NUMBER_1  &kp N2            &kp N3             &kp N4           &kp N5                        &kp LEFT  &kp K_CMENU  &kp RIGHT  &kp N6         &kp N7              &kp N8   &mt HOME N9  &mt END N0  &kp UP_ARROW
+&mt LALT ESC    &kp N1             &kp N2            &kp N3             &kp N4           &kp N5                        &kp LEFT  &kp K_CMENU  &kp RIGHT  &kp N6         &kp N7              &kp N8   &mt HOME N9  &mt END N0  &kp UP_ARROW
 &kp LEFT_SHIFT  &kp GRAVE          &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp PG_UP        &kp PG_DN       &kp C_MUTE              &kp DOWN                &kp DOLLAR     &caps_word          &kp F12  &kp LEFT     &kp RIGHT   &kp DOWN
                                                      &trans             &mt LCTRL ENTER  &mt LGUI SPACE                                                  &kp BACKSPACE  &mt LEFT_ALT ENTER  &trans
             >;
@@ -243,7 +227,7 @@
             display-name = "utility";
             bindings = <
 &kp TAB    &sk LALT        &sk LGUI      &kp HOME         &kp END   &kp PG_UP                             &mmv MOVE_UP                     &mkp MB4   &mkp MB5               &kp KP_NUMBER_7  &kp KP_N8         &kp KP_N9  &mt KP_ASTERISK KP_PLUS
-&sk LCTRL  &msc SCRL_LEFT  &kp DEL       &msc SCRL_RIGHT  &kp UP    &kp PG_DN             &mmv MOVE_LEFT  &tog COLEMAK          &mmv MOVE_RIGHT  &mkp MB1   &mkp MB2               &kp KP_N4        &kp KP_N5         &kp KP_N6  &mt KP_DIVIDE KP_MINUS
+&sk LCTRL  &msc SCRL_LEFT  &kp DEL       &msc SCRL_RIGHT  &kp UP    &kp PG_DN             &mmv MOVE_LEFT  &trans                &mmv MOVE_RIGHT  &mkp MB1   &mkp MB2               &kp KP_N4        &kp KP_N5         &kp KP_N6  &mt KP_DIVIDE KP_MINUS
 &sk LSHIFT &msc SCRL_DOWN  &msc SCRL_UP  &kp LEFT         &kp DOWN  &kp RIGHT  &lockPC                    &mmv MOVE_DOWN                   &mkp MB3   &mt LSHIFT KP_NUMLOCK  &mt KP_N0 KP_N1  &mt KP_DOT KP_N2  &kp KP_N3  &mt KP_ENTER KP_EQUAL
                                          &trans           &copy     &paste                                                                 &kp LCTRL  &mt LEFT_ALT ENTER     &trans
             >;
@@ -254,9 +238,9 @@
         LRhold {
             display-name = "config";
             bindings = <
-&studio_unlock  &rgb_ug RGB_OFF  &rgb_ug RGB_ON     &rgb_ug RGB_HUI  &rgb_ug RGB_SAI  &rgb_ug RGB_BRI                           &sk LSHIFT                &kp C_RW       &kp C_FF        &kp PG_UP      &kp C_VOL_UP  &kp C_BRI_UP    &kp C_MUTE
-&bootloader     &bt BT_CLR_ALL   &out OUT_TOG       &rgb_ug RGB_HUD  &rgb_ug RGB_SAD  &rgb_ug RGB_BRD                &sk LCTRL  &kp ENTER   &sk LEFT_ALT  &kp C_STOP     &mkp LCLK       &kp PG_DN      &kp C_VOL_DN  &kp C_BRI_DN    &kp CLCK
-&kp LSHFT       &sys_reset       &ext_power EP_TOG  &key_repeat      &rgb_ug RGB_EFF  &rgb_ug RGB_EFR  &kp C_MUTE               &sk LCMD                  &kp C_PREV     &kp C_NEXT      &mkp MCLK  &kp C_PP      &kp SCROLLLOCK  &kp PAUSE_BREAK
+&studio_unlock  &rgb_ug RGB_OFF  &rgb_ug RGB_ON     &rgb_ug RGB_HUI  &rgb_ug RGB_SAI  &kp C_AL_CALC                             &sk LSHIFT                &kp C_RW       &kp C_FF        &kp PG_UP      &kp C_VOL_UP  &kp C_BRI_UP    &kp C_MUTE
+&bootloader     &bt BT_CLR_ALL   &out OUT_TOG       &rgb_ug RGB_HUD  &rgb_ug RGB_SAD  &kp FIND                       &sk LCTRL  &kp ENTER   &sk LEFT_ALT  &mkp LCLK      &kp C_STOP      &kp PG_DN      &kp C_VOL_DN  &kp C_BRI_DN    &kp CLCK
+&kp LSHFT       &msc SCRL_LEFT   &kp K_APP          &msc SCRL_RIGHT  &kp C_AC_BOOKMARKS  &kp C_AC_SEARCH  &kp C_MUTE               &sk LCMD                  &kp C_PREV     &kp C_NEXT      &mkp MCLK  &kp C_PP      &kp SCROLLLOCK  &kp PAUSE_BREAK
                                                     &none            &kp LG(L)        &kp LG(D)                                                           &kp BACKSPACE  &mt LALT ENTER  &none
             >;
 
@@ -267,7 +251,7 @@
             display-name = "konbini";
             bindings = <
 &trans  &kp SLASH  &kp MINUS  &kp PLUS      &kp ASTERISK  &kp EQUAL                    &trans          &trans     &kp DEL   &trans        &trans     &trans  &trans
-&trans  &kp N1     &kp N2     &kp N3        &kp N4        &kp N5               &trans  &tog COLEMAK  &trans  &kp PG_UP  &kp HOME  &kp UP_ARROW  &kp END    &trans  &trans
+&trans  &kp N1     &kp N2     &kp N3        &kp N4        &kp N5               &trans  &trans        &trans  &kp PG_UP  &kp HOME  &kp UP_ARROW  &kp END    &trans  &trans
 &trans  &kp N6     &kp N7     &mt COMMA N8  &mt DOT N9    &kp N0     &tog KONBINI            &trans          &kp PG_DN  &kp LEFT  &kp DOWN      &kp RIGHT  &trans  &trans
                               &trans        &trans        &trans                                       &trans     &trans    &trans
             >;
