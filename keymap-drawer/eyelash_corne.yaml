@@ -14,7 +14,7 @@ layers:
   - O
   - P
   - {t: '-', s: _}
-  - {t: '$$mdi:keyboard-esc$$', h: konbini}
+  - {t: '$$mdi:keyboard-esc$$', h: '$$mdi:apple-keyboard-option$$'}
   - A
   - S
   - D
@@ -34,70 +34,21 @@ layers:
   - X
   - C
   - V
-  - {t: B, h: '$$mdi:apple-keyboard-option$$'}
+  - B
   - {t: vscroll, h: toggle}
   - $$mdi:pan-down$$
-  - {t: N, h: '$$mdi:apple-keyboard-control$$'}
+  - N
   - M
   - {t: ',', s: <}
   - {t: ., s: '>'}
-  - {t: /, h: konbini, s: '?'}
-  - {t: \, s: '|'}
+  - {t: /, s: '?'}
+  - {t: \, h: '$$mdi:apple-keyboard-control$$', s: '|'}
   - {t: '$$mdi:backspace$$', h: utility}
   - {t: '$$mdi:keyboard-return$$', h: '$$mdi:apple-keyboard-control$$'}
   - $$mdi:keyboard-space$$
   - {t: '$$mdi:backspace$$', type: backspace}
   - {t: '$$mdi:keyboard-return$$', h: '$$mdi:apple-keyboard-option$$'}
   - {t: '$$mdi:keyboard-space$$', h: number}
-  colemak:
-  - {t: '$$mdi:transfer$$', type: trans}
-  - Q
-  - W
-  - F
-  - P
-  - G
-  - {t: '$$mdi:transfer$$', type: trans}
-  - J
-  - L
-  - U
-  - Y
-  - {t: ;, s: ':'}
-  - {t: '$$mdi:transfer$$', type: trans}
-  - {t: '$$mdi:transfer$$', type: trans}
-  - A
-  - R
-  - S
-  - T
-  - D
-  - {t: '$$mdi:transfer$$', type: trans}
-  - {t: '$$mdi:transfer$$', type: trans}
-  - {t: '$$mdi:transfer$$', type: trans}
-  - H
-  - N
-  - E
-  - I
-  - O
-  - {t: '''', s: '"'}
-  - {t: '$$mdi:transfer$$', type: trans}
-  - Z
-  - X
-  - C
-  - V
-  - {t: B, h: '$$mdi:apple-keyboard-option$$'}
-  - {t: '$$mdi:transfer$$', type: trans}
-  - {t: '$$mdi:transfer$$', type: trans}
-  - {t: K, h: '$$mdi:apple-keyboard-control$$'}
-  - M
-  - {t: ',', s: <}
-  - {t: ., s: '>'}
-  - {t: /, h: konbini, s: '?'}
-  - {t: '$$mdi:transfer$$', type: trans}
-  - {t: '$$mdi:transfer$$', type: trans}
-  - {t: '$$mdi:transfer$$', type: trans}
-  - {t: '$$mdi:transfer$$', type: trans}
-  - {t: '$$mdi:transfer$$', type: trans}
-  - {t: '$$mdi:transfer$$', type: trans}
-  - {t: '$$mdi:transfer$$', type: trans}
   vscroll:
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
@@ -161,8 +112,8 @@ layers:
   - F10
   - F11
   - {t: '=', s: +}
-  - {t: '$$mdi:keyboard-esc$$', s: '`'}
-  - {t: '1', h: '$$mdi:apple-keyboard-option$$'}
+  - {t: '$$mdi:keyboard-esc$$', h: '$$mdi:apple-keyboard-option$$'}
+  - {t: '1', s: '!'}
   - {t: '2', s: '@'}
   - {t: '3', s: '#'}
   - {t: '4', s: $}
@@ -217,7 +168,7 @@ layers:
   - $$mdi:arrow-up-bold$$
   - PG DN
   - {t: '$$mdi:menu-left$$', s: '$$mdi:mouse$$'}
-  - {t: colemak, h: toggle}
+  - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:menu-right$$', s: '$$mdi:mouse$$'}
   - '&mkp MB1'
   - '&mkp MB2'
@@ -251,7 +202,7 @@ layers:
   - RGB ON
   - RGB HUI
   - RGB SAI
-  - RGB BRI
+  - AL CALC
   - {t: '$$mdi:apple-keyboard-shift$$', h: '$$mdi:gesture-tap-hold$$'}
   - RW
   - FF
@@ -264,22 +215,22 @@ layers:
   - {t: '$$mdi:toggle-switch$$', h: '$$mdi:bluetooth$$', s: '$$mdi:usb$$'}
   - RGB HUD
   - RGB SAD
-  - RGB BRD
+  - FIND
   - {t: '$$mdi:apple-keyboard-control$$', h: '$$mdi:gesture-tap-hold$$'}
   - {t: '$$mdi:keyboard-return$$', type: enter}
   - {t: '$$mdi:apple-keyboard-option$$', h: '$$mdi:gesture-tap-hold$$'}
-  - STOP
   - $$mdi:mouse-left-click-outline$$
+  - STOP
   - PG DN
   - $$mdi:volume-low$$
   - $$mdi:brightness-7$$
   - CLCK
   - $$mdi:apple-keyboard-shift$$
-  - {t: '$$mdi:backup-restore$$', type: bootloader}
-  - EP TOG
-  - '&key_repeat'
-  - RGB EFF
-  - RGB EFR
+  - $$mdi:pan-left$$
+  - APP
+  - $$mdi:pan-right$$
+  - AC BOOKMARKS
+  - AC SEARCH
   - $$mdi:volume-off$$
   - {t: '$$mdi:apple-keyboard-command$$', h: '$$mdi:gesture-tap-hold$$'}
   - $$mdi:skip-previous$$
@@ -308,14 +259,14 @@ layers:
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
-  - {type: held}
+  - {t: '$$mdi:transfer$$', type: trans}
   - {t: '1', s: '!'}
   - {t: '2', s: '@'}
   - {t: '3', s: '#'}
   - {t: '4', s: $}
   - {t: '5', s: '%'}
   - {t: '$$mdi:transfer$$', type: trans}
-  - {t: colemak, h: toggle}
+  - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
   - PG UP
   - HOME
@@ -335,7 +286,7 @@ layers:
   - $$mdi:arrow-left-bold$$
   - $$mdi:arrow-down-bold$$
   - $$mdi:arrow-right-bold$$
-  - {type: held alternate}
+  - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
