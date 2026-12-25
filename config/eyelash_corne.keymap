@@ -151,7 +151,7 @@
         gotolayer4 {
             bindings = <&tog KONBINI>;
             key-positions = <42 43>;
-            layers = <0>;  // MAIN only (keymap-drawer reads this literally, so no #define here)
+            layers = <0 4>;  // MAIN and KONBINI only (keymap-drawer reads this literally, so no #defines here)
         };
     };
 
