@@ -299,4 +299,4 @@ combos:
   k: '&soft_off'
 - p: [42, 43]
   k: {t: konbini, h: toggle}
-  l: [main]
+  l: [main, konbini]
